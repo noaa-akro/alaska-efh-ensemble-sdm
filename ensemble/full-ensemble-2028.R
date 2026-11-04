@@ -15,14 +15,14 @@ region <- ""
 
 # Use this to specify a particular species or subset of species and some other control parameters
 # set species.vec and region.vec to NA in order to run everything
-species.vec <- c("rkc_immature_female") #dogfish"                              # use the column abbreviations to select specific species
+species.vec <- c("rkc_mature_female") #dogfish"                              # use the column abbreviations to select specific species
 region.vec <- "EBS" #"GOA"
 stop.early <- F                                                # useful if you want to stop and check results
 update.table <- F #turn to F if troubleshooting
 rerun <- F
 make.ensemble <- T
 group.var <- "Folds"                       #Do you want to group by spatial zone or random fold
-folds_spatial <- F
+folds_spatial <- T
 EFH.path <- "M:/HCD/shared_hcd_projects/2028 EFH SDM/"
 
 # set of nicer names to be used in figure labels
