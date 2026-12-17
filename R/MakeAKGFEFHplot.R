@@ -93,22 +93,17 @@ MakeAKGFEFHplot <- function(region,
     survey.sf <- terra::vect(MAP$survey.area)
     survey.sf <- terra::project(survey.sf, "EPSG:3338")
   } else {
-    if (class(survey.area)[1] == "sf") {
+    if (inherits(survey.area, "sf")) {
       survey.sf <- sf::st_transform(survey.area, sf::st_crs(MAP$akland))[1:(nrow(survey.area) - 1), ]
+      survey.sf <- terra::project(terra::vect(survey.sf), "EPSG:3338")
     }
-    if (class(survey.area)[1] == "RasterLayer") {
-      survey.sf1<-stars::st_as_stars(is.na(survey.area))
-      survey.sf2<-sf::st_as_sf(survey.sf1,merge = TRUE)
-      survey.sf3<-sf::st_cast(survey.sf2,"POLYGON") # cast the polygons to polylines
-
-      survey.sf <- sf::st_transform(survey.sf3, sf::st_crs(MAP$akland))[1:(nrow(survey.sf3) - 1), ]
-    }
-    if (class(survey.area)[1] == "SpatRaster") {
+    if (inherits(survey.area, c("RasterLayer", "SpatRaster"))) {
       survey.sf1 <- stars::st_as_stars(is.na(survey.area))
-      survey.sf2 <- sf::st_as_sf(survey.sf1,merge = TRUE)
-      survey.sf3 <- sf::st_cast(survey.sf2,"POLYGON") # cast the polygons to polylines
+      survey.sf2 <- sf::st_as_sf(survey.sf1, merge = TRUE)
+      survey.sf3 <- sf::st_cast(survey.sf2, "POLYGON")
 
       survey.sf <- sf::st_transform(survey.sf3, sf::st_crs(MAP$akland))[1:(nrow(survey.sf3) - 1), ]
+      survey.sf <- terra::project(terra::vect(survey.sf), "EPSG:3338")
     }
   }
 
@@ -136,7 +131,7 @@ MakeAKGFEFHplot <- function(region,
     tidyterra::geom_spatvector(data = efhpoly2, ggplot2::aes(fill = as.factor(lyr1)), col = NA) +
     tidyterra::geom_spatvector(data = efhdummy3,fill=NA, linewidth = .3)+
     tidyterra::geom_spatvector(data = terra::project(terra::vect(MAP$bathymetry), "EPSG:3338"), color = "grey60",linewidth=.25) +
-    tidyterra::geom_spatvector(data = terra::project(terra::vect(MAP$akland), "EPSG:3338"), fill = "grey40") +
+    tidyterra::geom_spatvector(data = terra::project(terra::vect(MAP$akland), "EPSG:3338"), fill = "grey40")
 
   # project the bounding box for plotting terra spatvectors
   plot.boundary <- terra::ext(survey.sf)
